@@ -39,6 +39,14 @@
         }
       ],
       "destination": "/bots.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/dom.html"
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/dom.html"
     }
   ]
 }
