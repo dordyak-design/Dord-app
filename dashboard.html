@@ -547,7 +547,7 @@ onAuthStateChanged(auth, async (user) => {
       refCode = generateRefCode(user.uid);
       await setDoc(doc(db, 'users', user.uid), { ref_code: refCode }, { merge: true });
     }
-    document.getElementById('refLinkInput').value = 'https://dordai.art/dashboard.html?ref=' + refCode;
+    document.getElementById('refLinkInput').value = 'https://www.dordai.art/dashboard.html?ref=' + refCode;
 
     // Referral stats
     const refEarnings = d.referral_earnings || 0;

@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /dashboard.html
+Disallow: /dom.html
+Disallow: /payment-success.html
+Disallow: /api/
 
-Sitemap: https://dordai.art/sitemap.xml
+Sitemap: https://www.dordai.art/sitemap.xml
