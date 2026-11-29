@@ -321,8 +321,8 @@
     <div class="cart-total-row"><span class="cart-total-label" data-i18n="cart.total">TOTAL</span><span class="cart-total-amount" id="cartTotalMobile">$0</span></div>
     <!-- Mobile promo -->
     <div class="promo-row" style="margin-top:8px">
-      <input type="text" class="promo-input" id="promoInputMobile" placeholder="LAUNCH15">
-      <button class="promo-apply-btn" onclick="applyPromo()">Apply</button>
+      <input type="text" class="promo-input" id="promoInputMobile" placeholder="LAUNCH15" data-i18n-placeholder="promo.placeholder">
+      <button class="promo-apply-btn" onclick="applyPromo()" data-i18n="promo.apply">Apply</button>
     </div>
     <div class="promo-msg" id="promoMsgMobile"></div>
     <ul class="cart-perks">
@@ -444,23 +444,29 @@ try {
 window.applyPromo = async function() {
   const code = (document.getElementById('promoInput').value || document.getElementById('promoInputMobile').value || '').trim().toUpperCase();
   if (!code) return;
+  const T = (k, d) => { const v = (typeof i18nGet === 'function') ? i18nGet(k) : k; return v === k ? d : v; };
   const msgEls = [document.getElementById('promoMsg'), document.getElementById('promoMsgMobile')];
+  const show = (text, ok) => msgEls.forEach(el => { if (el) { el.textContent = text; el.className = 'promo-msg ' + (ok ? 'success' : 'error'); } });
+  const reject = (text) => { show(text, false); window._promoDiscount = 0; window._promoCode = ''; window._promoDocId = null; renderCart(); };
   try {
     const snap = await getDocs(collection(db, 'promos'));
     let found = null;
-    snap.forEach(d => { const p = d.data(); if (p.code === code) found = { ...p, _id: d.id }; });
-    if (!found) { msgEls.forEach(el => { if(el){ el.textContent = '❌ Invalid code'; el.className = 'promo-msg error'; } }); window._promoDiscount = 0; renderCart(); return; }
-    const now = new Date();
-    const endDate = found.end_date?.toDate ? found.end_date.toDate() : new Date(found.end_date);
-    const startDate = found.start_date?.toDate ? found.start_date.toDate() : new Date(found.start_date);
-    if (now < startDate || now > endDate || (found.used || 0) >= (found.limit || 999)) {
-      msgEls.forEach(el => { if(el){ el.textContent = '❌ Expired or limit reached'; el.className = 'promo-msg error'; } }); window._promoDiscount = 0; renderCart(); return;
-    }
-    window._promoDiscount = found.discount;
+    snap.forEach(d => { const p = d.data(); if (String(p.code).toUpperCase() === code) found = { ...p, _id: d.id }; });
+    if (!found) return reject(T('promo.invalid', '❌ Invalid code'));
+    // Даты сравниваем по календарю Израиля: день начала и день окончания включаются целиком
+    const toDay = v => { const d = v?.toDate ? v.toDate() : new Date(v); return isNaN(d) ? null : d.toISOString().slice(0, 10); };
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+    const start = toDay(found.start_date), end = toDay(found.end_date);
+    const fmt = d => d ? d.split('-').reverse().join('.') : '';
+    if (start && today < start) return reject(T('promo.notyet', '⏳ This code starts on {d}').replace('{d}', fmt(start)));
+    if (end && today > end) return reject(T('promo.expired', '❌ This code expired on {d}').replace('{d}', fmt(end)));
+    if ((found.used || 0) >= (found.limit || 999)) return reject(T('promo.limit', '❌ This code has reached its usage limit'));
+    window._promoDiscount = Number(found.discount) || 0;
     window._promoDocId = found._id;
-    msgEls.forEach(el => { if(el){ el.textContent = '✅ -' + found.discount + '% discount applied!'; el.className = 'promo-msg success'; } });
+    window._promoCode = code;
+    show(T('promo.ok', '✅ -{p}% discount applied!').replace('{p}', window._promoDiscount), true);
     renderCart();
-  } catch(e) { msgEls.forEach(el => { if(el){ el.textContent = '❌ Error checking code'; el.className = 'promo-msg error'; } }); }
+  } catch (e) { console.error(e); reject(T('promo.error', '❌ Error checking code. Try again.')); }
 };
 
 // Make submitSample available
@@ -537,7 +543,7 @@ async function handlePay(){
   const orderId='ORD-'+Date.now();
   const clientEmail=document.getElementById('orderEmail')?.value||window._currentUser.email;
   const _fmt=document.getElementById('orderFormat')?.value;const orderDetails={format:(_fmt==='custom'?'custom '+(document.getElementById('orderCustomSize')?.value||''):_fmt)||'—',quality:window._hd?'HD':'Standard',type:document.getElementById('orderType')?.value||'—',object:document.getElementById('orderObject')?.value||'—',background:document.getElementById('orderBg')?.value||'—',lighting:document.getElementById('orderLight')?.value||'—',texture:document.getElementById('orderTexture')?.value||'—',effects:document.getElementById('orderFx')?.value||'—'};
-  localStorage.setItem('dord_pending_order',JSON.stringify({orderId,cart,total,clientEmail,orderDetails,promoCode:document.getElementById('promoInput').value}));
+  localStorage.setItem('dord_pending_order',JSON.stringify({orderId,cart,total,clientEmail,orderDetails,promoCode:(window._promoDiscount>0?window._promoCode:'')}));
   document.getElementById('payBtn').disabled=true;
   setPayStatus('⏳ Redirecting...','loading');
   try{
@@ -562,7 +568,7 @@ renderCart();
 // Перерисовать корзину при смене языка
 document.addEventListener('DOMContentLoaded',function(){const o=window.setLang;if(typeof o==='function'){window.setLang=function(l){o(l);renderCart()}}});
 // Check payment on return
-(async function(){const p=new URLSearchParams(window.location.search);if(p.get('payment')!=='success')return;const trackId=localStorage.getItem('dord_track_id');const pending=JSON.parse(localStorage.getItem('dord_pending_order')||'null');if(!trackId)return;setPayStatus('⏳ Verifying...','loading');try{const r=await fetch('/api/check-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trackId,orderId:pending?.orderId||'',cart:pending?.cart||[],email:pending?.clientEmail||'',orderDetails:pending?.orderDetails||{}})});const data=await r.json();if(data.ok){setPayStatus('✅ Confirmed! $'+data.amount,'loading');localStorage.removeItem('dord_track_id');localStorage.removeItem('dord_pending_order');cart=[];renderCart()}else{setPayStatus('⏳ Pending: '+data.status,'loading')}}catch(err){setPayStatus('⚠️ Could not verify.','error')}})();
+(async function(){const p=new URLSearchParams(window.location.search);if(p.get('payment')!=='success')return;const trackId=localStorage.getItem('dord_track_id');const pending=JSON.parse(localStorage.getItem('dord_pending_order')||'null');if(!trackId)return;setPayStatus('⏳ Verifying...','loading');try{const r=await fetch('/api/check-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trackId,orderId:pending?.orderId||'',cart:pending?.cart||[],email:pending?.clientEmail||'',orderDetails:pending?.orderDetails||{},promoCode:pending?.promoCode||''})});const data=await r.json();if(data.ok){setPayStatus('✅ Confirmed! $'+data.amount,'loading');localStorage.removeItem('dord_track_id');localStorage.removeItem('dord_pending_order');cart=[];renderCart()}else{setPayStatus('⏳ Pending: '+data.status,'loading')}}catch(err){setPayStatus('⚠️ Could not verify.','error')}})();
 </script>
 <script src="i18n.js"></script>
 <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>

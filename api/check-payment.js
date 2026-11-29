@@ -36,6 +36,14 @@ async function sendTelegram(text) {
   }
 }
 
+// +1 к счётчику «Использовано» у промокода
+async function countPromo(db, code) {
+  try {
+    const q = await db.collection('promos').where('code', '==', code).limit(1).get();
+    if (!q.empty) await q.docs[0].ref.update({ used: FieldValue.increment(1) });
+  } catch (e) { console.error('promo count error:', e); }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -50,7 +58,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { trackId, orderId, cart, email, orderDetails, uid } = req.body || {};
+    const { trackId, orderId, cart, email, orderDetails, uid, promoCode } = req.body || {};
+    const promo = String(promoCode || '').trim().toUpperCase().slice(0, 40);
     if (!trackId) return res.status(400).json({ error: 'trackId is required' });
 
     const oxaRes = await fetch('https://api.oxapay.com/merchants/inquiry', {
@@ -68,6 +77,14 @@ export default async function handler(req, res) {
     if (PAID_STATUSES.includes(String(payStatus).toLowerCase())) {
       const existing = await db.collection('orders').where('trackId', '==', String(trackId)).get();
 
+      if (!existing.empty && promo) {
+        const doc = existing.docs[0];
+        if (!doc.data().promoCounted) {
+          await doc.ref.set({ promoCode: promo, promoCounted: true }, { merge: true });
+          await countPromo(db, promo);
+        }
+      }
+
       if (existing.empty) {
         const paidAmount = parseFloat(amount);
 
@@ -81,6 +98,8 @@ export default async function handler(req, res) {
           email: email || oxaData.email || '',
           cart: cart || [],
           orderDetails: orderDetails || {},
+          promoCode: promo || '',
+          promoCounted: !!promo,
           paidAt: new Date().toISOString(),
           created_at: FieldValue.serverTimestamp(),
           source: 'check-payment',
@@ -88,6 +107,7 @@ export default async function handler(req, res) {
         };
         await db.collection('orders').add(orderData);
         console.log('Order saved to Firestore:', trackId);
+        if (promo) await countPromo(db, promo);
 
         // Loyalty points для покупателя
         if (uid) {
