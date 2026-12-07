@@ -94,7 +94,8 @@
     var els = document.body.querySelectorAll('li,p,span,small,div,strong,b,h3,h4,td');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      if (SKIP[el.tagName] || el.closest('.demo-bar')) continue;
+      // пример переписки бота (bots.html) — это не наш прайс, его не трогаем
+      if (SKIP[el.tagName] || el.closest('.demo-bar,.chat')) continue;
       // прячем только тот элемент, в СОБСТВЕННОМ тексте которого стоит цена,
       // а не весь блок вокруг него
       if (PRICE_RE.test(ownText(el))) el.classList.add('demo-hide');

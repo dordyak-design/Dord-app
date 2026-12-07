@@ -87,6 +87,7 @@ section{padding:64px 0}
 .msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:13px;margin-bottom:9px;line-height:1.45}
 .msg.in{background:#1b2540;border-end-start-radius:4px}
 .msg.out{background:rgba(0,200,150,.14);border:1px solid var(--bgreen);margin-inline-start:auto;border-end-end-radius:4px}
+.msg[data-time]:after{content:attr(data-time);display:block;font-size:10px;color:var(--muted);text-align:end;margin-top:3px}
 .msg.note{background:none;border:1px dashed var(--bgreen);color:var(--green);font-size:12px;max-width:100%;text-align:center}
 
 /* цифры */
@@ -224,11 +225,11 @@ footer a:hover{color:var(--green)}
     </div>
     <div class="chat" aria-hidden="true">
       <div class="chat-h"><div class="av">🦷</div><div><span data-t="chat.name">Клиника «Улыбка»</span><small data-t="chat.status">ассистент онлайн</small></div></div>
-      <div class="msg in" data-t="chat.1">Здравствуйте! Сколько стоит чистка и есть ли время в четверг вечером?</div>
-      <div class="msg out" data-t="chat.2">Добрый вечер! Профессиональная чистка — 350 ₪. В четверг свободно 18:30 и 19:15. Записать вас?</div>
-      <div class="msg in" data-t="chat.3">Да, на 18:30. Меня зовут Анна.</div>
-      <div class="msg out" data-t="chat.4">Готово, Анна! Четверг, 18:30. Напомню вам в среду ✨</div>
-      <div class="msg note" data-t="chat.5">23:47 · заявка уже у владельца в WhatsApp</div>
+      <div class="msg in" data-time="23:41" data-t="chat.1">Здравствуйте! Сколько стоит чистка и есть ли время в четверг вечером?</div>
+      <div class="msg out" data-time="23:41" data-t="chat.2">Добрый вечер! Профессиональная чистка — 350 ₪. В четверг свободно 18:30 и 19:15. Записать вас?</div>
+      <div class="msg in" data-time="23:42" data-t="chat.3">Да, на 18:30. Меня зовут Анна.</div>
+      <div class="msg out" data-time="23:42" data-t="chat.4">Готово, Анна! Четверг, 18:30. Напомню вам в среду ✨</div>
+      <div class="msg note" data-t="chat.5">🌙 Клиника закрыта, а запись уже принята — заявка у владельца в WhatsApp</div>
     </div>
   </div>
 </section>
@@ -444,7 +445,7 @@ footer a:hover{color:var(--green)}
     'chat.2':'ערב טוב! ניקוי אבנית מקצועי — 350 ₪. ביום חמישי פנוי ב-18:30 וב-19:15. לקבוע לך?',
     'chat.3':'כן, ל-18:30. קוראים לי ענת.',
     'chat.4':'נקבע, ענת! יום חמישי, 18:30. אזכיר לך ביום רביעי ✨',
-    'chat.5':'23:47 · הפנייה כבר אצל בעל העסק בוואטסאפ',
+    'chat.5':'🌙 המרפאה סגורה, והתור כבר נקבע — הפנייה אצל בעל העסק בוואטסאפ',
     'roi.1b':'0','roi.1t':'פניות שמתפספסות בלילה ובסופ״ש',
     'roi.2b':'−30%','roi.2t':'פחות אי-הגעות בזכות תזכורות',
     'roi.3b':'10+','roi.3t':'שעות בשבוע מתפנות לצוות',
