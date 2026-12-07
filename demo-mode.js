@@ -16,7 +16,8 @@
  *        Product Set $55 (15 images), Catalog $220 (50 images), product video
  *        from $39, monthly studio from $250. ...»
  *
- * Бесплатный пример в этом режиме остаётся: превью 640×640 с водяным знаком.
+ * Бесплатный пример в этом режиме тоже выключен (на странице и на сервере /api/notify).
+ * Тексты про него уже переписаны под «превью 640×640 с водяным знаком».
  */
 (function () {
   var DEMO_MODE = true;
@@ -63,6 +64,9 @@
     // корзина, оплата, кнопки «в корзину» / «заказать»
     '.cart-sidebar,.mobile-cart-btn,.cart-sheet,.cart-sheet-overlay,.btn-pay,' +
     '.btn-add-cart,.video-add-btn,.pack-cta,.pay-status,.cart-pay-note,.demo-off{display:none!important}' +
+    // бесплатный пример и призывы «заказать» — пока бизнес не открыт, их нет
+    '.free-sample-block,.free-sample-row,#sampleModal,.gallery-cta-final,[data-i18n="hero.cta1"],' +
+    'a[href*="dordai_art_support_bot"]{display:none!important}' +
     // карточки пакетов оставляем (без цены и без кнопки): им курсор «рука» ни к чему
     '.video-card{cursor:default!important}' +
     // сама плашка
@@ -95,10 +99,10 @@
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       // пример переписки бота (bots.html) — это не наш прайс, его не трогаем
-      if (SKIP[el.tagName] || el.closest('.demo-bar,.chat')) continue;
+      if (SKIP[el.tagName] || el.closest('.demo-bar,.chat,.roi-note')) continue;
       // прячем только тот элемент, в СОБСТВЕННОМ тексте которого стоит цена,
       // а не весь блок вокруг него
-      if (PRICE_RE.test(ownText(el))) el.classList.add('demo-hide');
+      if (PRICE_RE.test(ownText(el))) (el.closest('.hero-stat') || el).classList.add('demo-hide');
     }
   }
 
@@ -123,8 +127,21 @@
     a.href = CONTACT;
   }
 
+  function hideWrappers() {
+    var sel = '.free-sample-block,.free-sample-row';
+    document.querySelectorAll(sel).forEach(function (el) {
+      var w = el.closest('.section-wrap,.section-wrap-alt');
+      if (w) w.classList.add('demo-off');
+    });
+    document.querySelectorAll('.gallery-cta-final').forEach(function (el) {
+      var d = el.previousElementSibling;
+      if (d && d.classList.contains('section-divider-gallery')) d.classList.add('demo-off');
+    });
+  }
+
   function init() {
     renderBar();
+    hideWrappers();
     sweep();
     // header/footer и переводы подгружаются позже — подчищаем ещё раз
     var timer;

@@ -19,6 +19,11 @@ const clip = (v, n = 300) => String(v ?? '—').slice(0, n);
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
 
+  // Ознакомительный режим: бесплатные примеры не принимаем, пока бизнес не открыт
+  if (process.env.PAYMENTS_ENABLED !== 'true') {
+    return res.status(503).json({ ok: false, error: 'Free samples are temporarily disabled' });
+  }
+
   try {
     const b = req.body || {};
     if (b.type !== 'sample') return res.status(400).json({ ok: false, error: 'Unknown type' });
