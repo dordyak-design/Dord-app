@@ -8,6 +8,12 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // Ознакомительный режим: пока бизнес не открыт, счета не выставляем.
+  // Включить оплату — переменная Vercel PAYMENTS_ENABLED=true (и DEMO_MODE=false в demo-mode.js).
+  if (process.env.PAYMENTS_ENABLED !== 'true') {
+    return res.status(503).json({ error: 'Payments are temporarily disabled' });
+  }
+
   const merchant = (process.env.OXAPAY_MERCHANT_KEY || process.env.OXAPAY_API_KEY);
   if (!merchant) {
     console.error('OXAPAY_MERCHANT_KEY is not set');

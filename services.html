@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing & Order — Dord AI Studio | Premium AI Product Photos</title>
-<meta name="description" content="Dord AI Studio pricing: free sample, Hero Shot $15 (5 images), Product Set $55 (15 images), Catalog $220 (50 images), product video from $39, monthly studio from $250. Human-checked premium AI product photos.">
+<meta name="description" content="Dord AI Studio: premium AI product photos and short product videos. Free sample preview. Human-checked, private GPU servers.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.dordai.art/services.html">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -180,7 +180,7 @@
     <div class="free-sample-row">
       <div>
         <h3 data-i18n="svc.cfg.free.title">🎁 Free Sample — Try Before You Buy</h3>
-        <p data-i18n="svc.cfg.free.text">Send us a photo of your product — even a phone shot on a white background. We'll return 1–2 premium renders in small resolution, completely free.</p>
+        <p data-i18n="svc.cfg.free.text">Send us a photo of your product — even a phone shot. We'll return a free 640×640 preview with a watermark.</p>
       </div>
       <button class="btn-primary" onclick="document.getElementById('sampleModal').style.display='flex'" data-i18n="svc.cfg.free.btn">Get Free Sample →</button>
     </div>
@@ -239,7 +239,7 @@
     </div>
 
     <!-- UPLOAD -->
-    <div class="cfg-section">
+    <div class="cfg-section demo-off">
       <div class="cfg-section-title" data-i18n="svc.cfg.upload.title">📎 Upload Photos</div>
       <div class="cfg-section-sub" data-i18n="svc.cfg.upload.sub">Upload product images. We start within 48h after payment.</div>
       <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
@@ -252,7 +252,7 @@
     </div>
 
     <!-- ORDER DETAILS -->
-    <div class="cfg-section">
+    <div class="cfg-section demo-off">
       <div class="cfg-section-title" data-i18n="svc.cfg.details.title">✏️ Order Details</div>
       <div class="order-form">
         <div class="form-row">
@@ -387,7 +387,7 @@
   <div style="background:#0d1121;border:1px solid rgba(0,200,150,0.25);border-radius:24px;padding:28px;width:100%;max-width:520px;position:relative;margin:auto">
     <button onclick="document.getElementById('sampleModal').style.display='none'" aria-label="Close" style="position:absolute;top:14px;right:18px;background:none;border:none;color:#8892a4;font-size:20px;cursor:pointer">✕</button>
     <div style="font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:4px" data-i18n="sm.title">🎁 Free Sample</div>
-    <div style="font-size:12px;color:#8892a4;margin-bottom:16px;line-height:1.6" data-i18n="sm.sub">1–2 preview renders, no payment. Describe your product in your own words, in any language — we'll write the prompt.</div>
+    <div style="font-size:12px;color:#8892a4;margin-bottom:16px;line-height:1.6" data-i18n="sm.sub">One 640×640 preview with a watermark, no payment. Describe your product in your own words, in any language — we'll write the prompt.</div>
     <div id="sampleMsg" style="display:none;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:12px"></div>
     <div class="order-form">
       <div class="form-row">
@@ -577,6 +577,7 @@ document.addEventListener('DOMContentLoaded',function(){const o=window.setLang;i
 <script src="legal.js"></script>
 <script src="cookie.js"></script>
 <script src="components.js"></script>
+<script src="demo-mode.js"></script>
 </body>
 </html>
 Done
