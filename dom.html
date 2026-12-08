@@ -348,7 +348,7 @@ async function loadUsers(){
       html=data.users.map(u=>{
         const ud=userDocs[u.email]||{};const status=ud.status||'active';const disc=ud.personalDiscount||0;const packs=ud.grantedPacks?ud.grantedPacks.length:0;
         const created=u.creationTime?new Date(u.creationTime).toLocaleDateString('ru-RU'):'—';
-        return `<tr><td>${u.email||'—'}</td><td style="font-size:10px;color:#8892a4">${u.uid.substring(0,12)}…</td>
+        return `<tr><td>${u.email||'—'}${u.email===ADMIN_EMAIL?' <span class="badge badge-blue">Admin</span>':''}</td><td style="font-size:10px;color:#8892a4">${u.uid.substring(0,12)}…</td>
           <td><span class="badge ${status==='active'?'badge-green':'badge-red'}">${status==='active'?'Active':'Blocked'}</span></td>
           <td>${disc?disc+'%':'—'}</td><td>${packs||'—'}</td><td>${created}</td>
           <td><div class="btn-row"><button class="b-sc" onclick="toggleBlock('${u.email}','${status}')">🔒</button><button class="b-sc" onclick="openGrantPack('${u.email}')">📦</button><button class="b-sc" onclick="openChangePwd('${u.email}','${u.uid}')">🔑</button><button class="b-sc" onclick="sendResetEmail('${u.email}')">📧</button></div></td></tr>`;

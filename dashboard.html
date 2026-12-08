@@ -218,6 +218,7 @@
     <span>Dord AI Studio</span>
   </a>
   <div class="dash-user">
+    <a href="/admin" class="plan-badge" id="adminLink" style="display:none;text-decoration:none;background:linear-gradient(135deg,#004aad,#00c896);color:#fff;border-color:transparent">⚙️ Admin</a>
     <span class="plan-badge" id="planBadge">Loading...</span>
     <img src="" alt="" class="user-avatar" id="userAvatar">
     <span class="user-name" id="userName">...</span>
@@ -490,6 +491,10 @@ onAuthStateChanged(auth, async (user) => {
   document.getElementById('loginOverlay').style.display = 'none';
   const lang = getLang();
 
+  // Admin — ссылка на админку только для владельца
+  const isAdmin = user.email === 'dordyak@gmail.com';
+  document.getElementById('adminLink').style.display = isAdmin ? 'inline-flex' : 'none';
+
   // Header
   document.getElementById('userName').textContent = user.displayName || user.email;
   if (user.photoURL) {
@@ -520,8 +525,8 @@ onAuthStateChanged(auth, async (user) => {
     const d = snap.exists() ? snap.data() : {};
 
     const pName = planNames[d.plan] || 'Free';
-    document.getElementById('planBadge').textContent = 'Plan: ' + pName;
-    document.getElementById('profilePlan').textContent = pName;
+    document.getElementById('planBadge').textContent = isAdmin ? 'Owner' : 'Plan: ' + pName;
+    document.getElementById('profilePlan').textContent = isAdmin ? 'Owner' : pName;
 
     // Registration date
     const memberLabel = lang === 'ru' ? 'Участник с' : 'Member since';
