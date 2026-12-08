@@ -12,7 +12,7 @@
  *   3) по желанию вернуть цены в <meta name="description"> (для Google):
  *      index.html  — «... From $15.» (description и og:description)
  *      gallery.html — «... From $15 / 5 images.»
- *      services.html — «Dord AI Studio pricing: free sample, Hero Shot $15 (5 images),
+ *      services.html — «DordAI Studio pricing: free sample, Hero Shot $15 (5 images),
  *        Product Set $55 (15 images), Catalog $220 (50 images), product video
  *        from $39, monthly studio from $250. ...»
  *

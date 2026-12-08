@@ -1,5 +1,5 @@
 /**
- * Dord AI Studio — i18n.js
+ * DordAI Studio — i18n.js
  * Глобальная мультиязычность. Работает на ВСЕХ страницах.
  * EN по умолчанию. Сохраняется в localStorage.
  */
@@ -15,7 +15,7 @@ const DORD_I18N = {
         "btn.order":"Заказать →","btn.details":"Подробнее и цены →","btn.guide":"Читать гайд по ТЗ","btn.allservices":"Смотреть все услуги",
         "disclaimer.title":"Важно перед оплатой","disclaimer.text":"Запуск генерации — прямая аренда GPU-часов. Если результат точно соответствует вашему ТЗ, но не совпадает с личными ожиданиями — возврат невозможен.",
         "refund.title":"Политика возврата","refund.text":"Запуск генерации — прямая аренда GPU-часов. Возврат невозможен если результат соответствует ТЗ.",
-        "index.title":"Dord AI Studio — премиальные ИИ-фото товаров",
+        "index.title":"DordAI Studio — премиум AI-арт, веб-дизайн и боты для бизнеса",
         "hero.badge":"Серверы онлайн — 3 агента активны",
         "hero.title":"Фото товаров, которые<br>ИИ-приложения <span class=\"highlight\">портят.</span>",
         "hero.sub":"Ювелирка, часы, хром, стекло, косметика. Главные фото и короткие видео на наших приватных GPU-серверах — каждый кадр перед отправкой проверяет человек. От $15.",
@@ -126,7 +126,7 @@ const DORD_I18N = {
         "cta.title":"Пришлите фото товара.<br>Получите люкс-визуал. Бесплатно.","cta.sub":"Отправьте нам фото товара — даже со смартфона на белом фоне. Вернём бесплатное превью 640×640 с водяным знаком, чтобы вы оценили качество.",
         "promo.hint":"Промокоды можно найти в наших соцсетях и в ТГ на каналах партнёров (ссылки в подвале сайта)",
         "promo.apply":"Применить","promo.placeholder":"Введите промокод","promo.success":"Промокод применён! Скидка:","promo.error":"Промокод недействителен или истёк","promo.label":"Промокод",
-        "gallery.title":"Галерея работ — Dord AI Studio",
+        "gallery.title":"Галерея работ — DordAI Studio",
         "gallery.bc":"Галерея",
         "dash.login.subtitle":"AI Фото и Видео Студия · Тель-Авив",
         "dash.login.signin":"Войти","dash.login.register":"Регистрация",
@@ -182,7 +182,7 @@ const DORD_I18N = {
         "btn.order":"Order →","btn.details":"Details & pricing →","btn.guide":"Read the brief guide","btn.allservices":"View all services",
         "disclaimer.title":"Important before payment","disclaimer.text":"Starting generation means direct rental of GPU hours. If the result matches your brief exactly but doesn't meet personal expectations — no refund is possible.",
         "refund.title":"Refund policy","refund.text":"Starting generation means direct rental of GPU hours. No refund if result matches brief.",
-        "index.title":"Dord AI Studio — Premium AI Product Photos",
+        "index.title":"DordAI Studio — Premium AI Art, Web Design & Business Bots",
         "hero.badge":"Private GPU Servers Online — 3 Agents Active",
         "hero.title":"Product Photos for Things<br>AI Apps <span class=\"highlight\">Get Wrong.</span>",
         "hero.sub":"Jewelry, watches, chrome, glass, cosmetics. Hero images and short videos generated on our private GPU servers — and checked by a human before delivery. From $15.",
@@ -219,7 +219,7 @@ const DORD_I18N = {
         "cart.perk1":"We value our clients — the payment fee is on us. You pay exactly the listed price.",
         "cart.perk2":"Mixed payment: short on one coin? Pay the rest with another.",
         "promo.invalid":"❌ Invalid code","promo.notyet":"⏳ This code starts on {d}","promo.expired":"❌ This code expired on {d}","promo.limit":"❌ This code has reached its usage limit","promo.ok":"✅ -{p}% discount applied!","promo.error":"❌ Error checking code. Try again.",
-        "bots.pill.t":"AI Bots for Business","bots.pill.d":"<span class=\"by\">by Dord AI Studio · </span>custom-made →",
+        "bots.pill.t":"AI Bots for Business","bots.pill.d":"<span class=\"by\">by DordAI Studio · </span>custom-made →",
         "fmt.std.t":"Standard","fmt.std.d":"1:1 · 1024px · 4:5","fmt.hd.t":"HD · +20%","fmt.hd.d":"2048px · 16:9 · 9:16",
         "fmt.note":"HD delivery may take up to 24h longer.","fmt.label":"Format & resolution","fmt.custom":"Custom size","fmt.customL":"Custom size (W×H, px)",
         "sm.title":"🎁 Free Sample","sm.sub":"One 640×640 preview with a watermark, no payment. Describe your product in your own words, in any language — we'll write the prompt.",
@@ -292,7 +292,7 @@ const DORD_I18N = {
         "how.s3.title":"Receive in 48 Hours","how.s3.text":"Your luxury commercial visuals delivered directly. Full commercial rights included.",
         "cta.title":"Drop Your Raw Product Photo.<br>Get a Luxury Visual. Free.","cta.sub":"Send us a basic photo of your product — even a phone shot on a white background. We'll return a free 640×640 preview with a watermark so you can judge the quality.",
         "promo.hint":"Promo codes can be found on our social media and on partner Telegram channels (links in the footer)","promo.apply":"Apply","promo.placeholder":"Enter promo code","promo.success":"Promo applied! Discount:","promo.error":"Invalid or expired promo code","promo.label":"Promo Code",
-        "gallery.title":"Gallery — Dord AI Studio",
+        "gallery.title":"Gallery — DordAI Studio",
         "gallery.bc":"Gallery",
         "dash.login.subtitle":"AI Photo & Video Studio · Tel Aviv",
         "dash.login.signin":"Sign In","dash.login.register":"Register",

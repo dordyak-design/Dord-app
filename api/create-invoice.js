@@ -36,7 +36,7 @@ export default async function handler(req, res) {
       underPaidCover: 2.5,
       callbackUrl: `${SITE_URL}/api/payment-callback`,
       returnUrl: `${SITE_URL}/services.html?payment=success`,
-      description: description || 'Dord AI Studio Order',
+      description: description || 'DordAI Studio Order',
       orderId: orderId,
       email: email || ''
     };

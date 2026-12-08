@@ -1,5 +1,5 @@
 /**
- * Dord AI Studio — Cookie Consent Banner
+ * DordAI Studio — Cookie Consent Banner
  * Подключить: <script src="cookie.js"></script> (перед </body>)
  * Показывается 1 раз, выбор в localStorage. GA работает всегда.
  */
