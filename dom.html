@@ -339,7 +339,7 @@ async function loadAll(){ await Promise.all([loadUsers(),loadOrders(),loadSample
 async function loadUsers(){
   let html='';
   try{
-    const res=await fetch('/api/admin-list-users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminUid:auth.currentUser.uid})});
+    const res=await fetch('/api/admin-list-users',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(await auth.currentUser.getIdToken())},body:JSON.stringify({})});
     const data=await res.json();
     if(data.ok&&data.users){
       document.getElementById('st-users').textContent=data.users.length;
@@ -380,7 +380,7 @@ window.openChangePwd=(email,uid)=>{document.getElementById('cp-email').value=ema
 window.changePassword=async()=>{
   const uid=document.getElementById('cp-uid').value,pwd=document.getElementById('cp-pwd').value;
   if(pwd.length<6)return toast('Пароль минимум 6 символов',false);
-  try{const r=await fetch('/api/admin-update-user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminUid:auth.currentUser.uid,targetUid:uid,password:pwd})});
+  try{const r=await fetch('/api/admin-update-user',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(await auth.currentUser.getIdToken())},body:JSON.stringify({targetUid:uid,password:pwd})});
   const d=await r.json();if(d.ok){toast('🔑 Пароль изменён');closeModal('changePwdModal');}else toast('❌ '+(d.error||'Ошибка'),false);}catch(e){toast('❌ '+e.message,false);}
 };
 window.sendResetEmail=async email=>{
@@ -588,7 +588,7 @@ window.deleteGallerySection=async id=>{
 window.sendEmail=async()=>{
   const to=document.getElementById('emailTo').value,subject=document.getElementById('emailSubject').value,body=document.getElementById('emailBody').value;
   if(!to||!subject||!body)return toast('Заполни все поля',false);
-  try{const r=await fetch('/api/admin-send-email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminUid:auth.currentUser.uid,to,subject,body})});
+  try{const r=await fetch('/api/admin-send-email',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(await auth.currentUser.getIdToken())},body:JSON.stringify({to,subject,body})});
   const d=await r.json();if(d.ok){toast('📧 Отправлено');['emailTo','emailSubject','emailBody'].forEach(id=>document.getElementById(id).value='');}else toast('❌ '+(d.error||'Ошибка'),false);}catch(e){toast('❌ '+e.message,false);}
 };
 </script>
